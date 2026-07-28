@@ -8,6 +8,7 @@ const include = [
   "contact",
   "css",
   "functions",
+  "favicon.svg",
   "js",
   "lifestyle",
   "public",
@@ -33,9 +34,13 @@ for (const item of include) {
   fs.cpSync(source, target, { recursive: true });
 }
 
-const policyLinks = '<span><a href="/about/">About</a> · <a href="/contact/">Contact</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a></span>';
+const policyLinks = '<span><a href="/about/">About</a> · <a href="/contact/">Contact</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <button type="button" class="footer-button" data-analytics-open>Privacy Choices</button> <span class="analytics-status" data-analytics-status>Analytics off</span></span>';
 for (const file of walkHtml(out)) {
-  const html = fs.readFileSync(file, "utf8").replace('<a href="/about/">Editorial standards</a>', policyLinks);
+  let html = fs.readFileSync(file, "utf8")
+    .replace('<a href="/about/">Editorial standards</a>', policyLinks)
+  if (!html.includes('/js/analytics-consent.js')) {
+    html = html.replace("</body>", '    <script src="/js/analytics-consent.js" defer></script>\n  </body>');
+  }
   fs.writeFileSync(file, html);
 }
 
