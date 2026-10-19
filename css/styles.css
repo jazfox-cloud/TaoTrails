@@ -706,7 +706,7 @@ h1 {
   }
 
   .map-pin {
-    width: 132px;
+    width: min(132px, calc(42% - 8px));
   }
 
   .pin-wudang {
@@ -715,5 +715,13 @@ h1 {
 
   .pin-zhongnan {
     left: 8%;
+  }
+
+  .pin-qingcheng {
+    left: 8%;
+  }
+
+  .pin-longhu {
+    right: 8%;
   }
 }
