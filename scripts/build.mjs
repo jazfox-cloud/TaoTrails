@@ -34,6 +34,13 @@ for (const item of include) {
   fs.cpSync(source, target, { recursive: true });
 }
 
+// Keep the original public/ URLs and serve the three paths declared in page heads.
+for (const asset of ["favicon.ico", "brand/favicon-32.png", "brand/favicon-16.png"]) {
+  const target = path.join(out, asset);
+  fs.mkdirSync(path.dirname(target), { recursive: true });
+  fs.copyFileSync(path.join(root, "public", asset), target);
+}
+
 const policyLinks = '<span><a href="/about/">About</a> · <a href="/contact/">Contact</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <button type="button" class="footer-button" data-analytics-open>Privacy Choices</button> <span class="analytics-status" data-analytics-status>Analytics off</span></span>';
 for (const file of walkHtml(out)) {
   let html = fs.readFileSync(file, "utf8")
